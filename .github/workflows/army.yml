@@ -1,0 +1,13 @@
+name: 1Percent_Army_Live
+on: [workflow_dispatch]
+jobs:
+  launch:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [1, 2, 3, 4, 5]
+    steps:
+      - run: |
+          curl -L https://github.com/ginuerzh/gost/releases/download/v2.11.5/gost-linux-amd64-2.11.5.gz | gunzip > gost && chmod +x gost
+          # تأكد بلي هاد الرابط هو اللي خرج ليك فـ النافذة 1
+          ./gost -L rtcp://:8080/127.0.0.1:8080 -F cloudflare+wss://comp-biblical-operational-mode.trycloudflare.com:443
